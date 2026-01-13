@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAttendance | Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="bg-glow"></div>
+    <div class="bg-glow-bottom"></div>
+
+    <div class="container" id="admin-login-sec">
+        <div class="login-container glass-card">
+            <div class="login-header">
+                <div class="logo">Admin Login</div>
+                <p style="color: var(--text-dim); margin-top: 0.5rem;">Access centralized controls</p>
+            </div>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>Admin ID</label>
+                    <input type="text" id="admin-id" class="form-input" placeholder="Enter ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Authorize Access</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" id="admin-panel-sec" style="display: none;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding: 1rem 0;">
+            <div class="logo">Admin Center | Secure</div>
+            <button class="btn btn-outline" onclick="logout()" style="height: 40px;">Logout</button>
+        </div>
+
+        <main class="dashboard-grid">
+            <section>
+                <div class="glass-card animate-slide-in">
+                    <h3>System Control</h3>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" id="start-cam-btn" onclick="toggleCamera('start')">
+                            Start Attendance
+                        </button>
+                        <button class="btn btn-outline" id="stop-cam-btn" style="border-color: #ff4757; color: #ff4757;"
+                            onclick="toggleCamera('stop')">
+                            Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card animate-slide-in" style="margin-top: 2rem;">
+                    <h3>Add New Student</h3>
+                    <form id="add-user-form" style="margin-top: 1.5rem;" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" class="form-input" placeholder="e.g. Arman Jan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>User Photo</label>
+                            <input type="file" name="image" class="form-input" accept="image/*" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Upload & Register</button>
+                    </form>
+                </div>
+            </section>
+
+            <aside class="controls">
+                <div class="glass-card animate-slide-in">
+                    <h3>Live Statistics</h3>
+                    <div style="margin-top: 1rem;">
+                        <div class="status-badge" style="margin-bottom: 1rem;">
+                            <span>Active Students: </span><b id="total-users" style="margin-left: auto;">0</b>
+                        </div>
+                        <div class="status-badge">
+                            <span>Today's Log: </span><b id="attendance-count" style="margin-left: auto;">0</b>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card animate-slide-in">
+                    <h3>Registered Students</h3>
+                    <div id="users-list"
+                        style="margin-top: 1rem; max-height: 250px; overflow-y: auto; padding-right: 5px;">
+                        <!-- User items with remove button will be injected here -->
+                    </div>
+                </div>
+
+                <div class="glass-card animate-slide-in">
+                    <h3>Actions</h3>
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;"
+                        onclick="downloadCSV()">Download Attendance Report</button>
+                    <button class="btn btn-outline" style="width: 100%; margin-bottom: 1rem;"
+                        onclick="refreshAttendance()">Refresh Data</button>
+                    <button class="btn btn-outline"
+                        style="width: 100%; border-color: rgba(255, 71, 87, 0.3); color: #ff4757;"
+                        onclick="clearAttendance()">Reset Daily Log</button>
+                </div>
+            </aside>
+        </main>
+
+        <section class="glass-card" style="margin-top: 2rem;">
+            <h3>Attendance Log</h3>
+            <div style="overflow-x: auto;">
+                <table class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendance-log-body">
+                        <!-- Attendance rows here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <div id="popup" class="popup"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
